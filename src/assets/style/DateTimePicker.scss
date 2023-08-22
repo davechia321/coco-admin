@@ -1,0 +1,34 @@
+.MuiPopperUnstyled-root {
+  z-index: 100001!important;
+}
+
+.css-1d3z3hw-MuiOutlinedInput-notchedOutline{
+  display: none !important;
+}
+
+.css-nxo287-MuiInputBase-input-MuiOutlinedInput-input{
+  color: white !important;
+}
+
+.css-1yq5fb3-MuiButtonBase-root-MuiIconButton-root svg{
+  color: white;
+}
+
+.css-1yllih9-MuiPaper-root-MuiPickersPopper-paper{
+  background-color: #222222 !important;
+  color: white !important;
+}
+
+.css-1yllih9-MuiPaper-root-MuiPickersPopper-paper {
+  span, button {
+    color: white !important;
+  }
+}
+
+.css-7oawqu-MuiButtonBase-root-MuiPickersDay-root:not(.Mui-selected) {
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+.css-b3dvpx-MuiStack-root{
+  padding-top: 0 !important;
+}

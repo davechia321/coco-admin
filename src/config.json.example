@@ -1,0 +1,7 @@
+{
+    "REACT_APP_PROXY": "http://localhost:5008",
+    "REACT_APP_JWT_SECRET": "",
+    "REACT_APP_GRAPQLENDPOINT": "http://localhost:5008/graphql",
+    "REACT_APP_GTAG": "coco-marketplace-admin" ,
+    "CHAINID": 1
+}
