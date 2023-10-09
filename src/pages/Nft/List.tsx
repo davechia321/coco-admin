@@ -24,14 +24,14 @@ interface NFTListInterface {
 	showHideModal: boolean
 	showRestoreModal: boolean
 }
-  
+
 
 const NFTList = () => {
 	// @ts-ignore
-	
-	const {darkMode, token, logined, call} = useStore()
+
+	const { darkMode, token, logined, call } = useStore()
 	const history = useHistory();
-		
+
 	const [status, setStatus] = React.useState<NFTListInterface>({
 		keyword: '',
 		selectedCollection: '',
@@ -46,10 +46,10 @@ const NFTList = () => {
 	const updateStatus = (params: Partial<NFTListInterface>) => setStatus({ ...status, ...params })
 
 
-	const {data: nftInfo, loading: infoLoading, error: infoError } = useQuery(GET_NFTS, {
+	const { data: nftInfo, loading: infoLoading, error: infoError } = useQuery(GET_NFTS, {
 		variables: {
-			query: isByte32String(status.keyword)? '' : toChecksumAddress(status.keyword) ? '' : status.keyword,
-			tokenid: isByte32String(status.keyword)?  status.keyword : '',
+			query: isByte32String(status.keyword) ? '' : toChecksumAddress(status.keyword) ? '' : status.keyword,
+			tokenid: isByte32String(status.keyword) ? status.keyword : '',
 			limit: 0,
 			page: 0,
 			price1: 0,
@@ -59,30 +59,30 @@ const NFTList = () => {
 			searchsymbol: "",
 			sort: "latest",
 			symbols: "",
-			nftcollection: toChecksumAddress(status.keyword)?  status.keyword : '',
+			nftcollection: toChecksumAddress(status.keyword) ? status.keyword : '',
 		},
 		fetchPolicy: 'network-only'
 	});
 	React.useEffect(() => {
-		if(infoLoading || infoError) return;
+		if (infoLoading || infoError) return;
 		const data = nftInfo?.getNFTs as NFTSearchResult[];
-		if(!data) return;
-		updateStatus({nfts: data})
+		if (!data) return;
+		updateStatus({ nfts: data })
 	}, [nftInfo, infoLoading, infoError])
 
-	
+
 	//collection
-	const {data: collectionInfo, loading: collectionLoading, error: collectionError } = useQuery(GET_COLLECTION_INFO, {
+	const { data: collectionInfo, loading: collectionLoading, error: collectionError } = useQuery(GET_COLLECTION_INFO, {
 		variables: {
 			name: ''
 		},
 		fetchPolicy: 'network-only'
 	});
 	React.useEffect(() => {
-		if(collectionLoading || collectionError) return;
+		if (collectionLoading || collectionError) return;
 		const result = collectionInfo?.getCollectionInfo;
-		if(!result) return;
-		updateStatus({collectionInfos: result})
+		if (!result) return;
+		updateStatus({ collectionInfos: result })
 	}, [collectionInfo, collectionLoading, collectionError])
 
 	const restoreNFT = async () => {
@@ -91,23 +91,23 @@ const NFTList = () => {
 				collectionid: status.selectedCollection,
 				tokenid: status.selectedNft,
 				hide: false
-			}, {authorization: token})
-			if(result){
-				switch(result['message']) {
+			}, { authorization: token })
+			if (result) {
+				switch (result['message']) {
 					case "success": {
-						tips("success", "Restored this nft successfully"); 
+						tips("success", "Restored this nft successfully");
 						let nfts = [];
 						status.nfts.forEach(nft => {
-							if(nft.tokenid === status.selectedNft && nft.nftCollection === status.selectedCollection) nfts.push({...nft, hide: false})
+							if (nft.tokenid === status.selectedNft && nft.nftCollection === status.selectedCollection) nfts.push({ ...nft, hide: false })
 							else nfts.push(nft)
 						});
-						updateStatus({showRestoreModal: false, nfts})
+						updateStatus({ showRestoreModal: false, nfts })
 						break;
 					}
-					case "internal error": tips("error",  "Server error"); break;
+					case "internal error": tips("error", "Server error"); break;
 				}
 			}
-		} catch(ex) {
+		} catch (ex) {
 			return tips("error", "Unknown error")
 		}
 
@@ -120,23 +120,23 @@ const NFTList = () => {
 				tokenid: status.selectedNft,
 				owner: status.selectedOwner,
 				pick: pick
-			}, {authorization: token})
-			if(result){
-				switch(result['message']) {
+			}, { authorization: token })
+			if (result) {
+				switch (result['message']) {
 					case "success": {
-						tips("success", "Set pickup this nft successfully"); 
+						tips("success", "Set pickup this nft successfully");
 						let nfts = [];
 						status.nfts.forEach(nft => {
-							if(nft.tokenid === status.selectedNft &&  nft.nftCollection === status.selectedCollection) nfts.push({...nft, pick: pick})
+							if (nft.tokenid === status.selectedNft && nft.nftCollection === status.selectedCollection) nfts.push({ ...nft, pick: pick })
 							else nfts.push(nft)
 						});
-						updateStatus({showPickModal: false, nfts})
+						updateStatus({ showPickModal: false, nfts })
 						break;
 					}
-					case "internal error": tips("error",  "Server error"); break;
+					case "internal error": tips("error", "Server error"); break;
 				}
 			}
-		} catch(ex) {
+		} catch (ex) {
 			return tips("error", "Unknown error")
 		}
 	}
@@ -147,43 +147,43 @@ const NFTList = () => {
 				tokenid: status.selectedNft,
 				owner: status.selectedOwner,
 				hide: true
-			}, {authorization: token})
-			if(result){
-				switch(result['message']) {
+			}, { authorization: token })
+			if (result) {
+				switch (result['message']) {
 					case "success": {
-						tips("success", "Stoped this nft successfully"); 
+						tips("success", "Stoped this nft successfully");
 						let nfts = [];
 						status.nfts.forEach(nft => {
-							if(nft.tokenid === status.selectedNft && nft.nftCollection === status.selectedCollection) nfts.push({...nft, hide: true})
+							if (nft.tokenid === status.selectedNft && nft.nftCollection === status.selectedCollection) nfts.push({ ...nft, hide: true })
 							else nfts.push(nft)
 						});
-						updateStatus({showHideModal: false, nfts})
+						updateStatus({ showHideModal: false, nfts })
 						break;
 					}
-					case "internal error": tips("error",  "Server error"); break;
+					case "internal error": tips("error", "Server error"); break;
 				}
 			}
-		} catch(ex) {
+		} catch (ex) {
 			return tips("error", "Unknown error")
 		}
 	}
 
 	React.useEffect(() => {
-		if(!logined) history.push("/login")
+		if (!logined) history.push("/login")
 	}, [logined])
 
 	return (
 		<AdminLayout>
 			<StyledContainer className="container" >
-				<h1 className='text-center' style={{fontWeight: 'bolder'}}>NFT list</h1>
+				<h1 className='text-center' style={{ fontWeight: 'bolder' }}>NFT list</h1>
 				<div className="flex center">
-					<Search value={status.keyword} 
-						onValueChange={(value) => {updateStatus({keyword: value})}} 
-						resetValue={() => {updateStatus({keyword: ""})}} 
+					<Search value={status.keyword}
+						onValueChange={(value) => { updateStatus({ keyword: value }) }}
+						resetValue={() => { updateStatus({ keyword: "" }) }}
 						placeholder='コレクション名で検索'
 					/>
 				</div>
-				<StyledListPanel darkMode={darkMode} style={{marginTop: '2em'}}>
+				<StyledListPanel darkMode={darkMode} style={{ marginTop: '2em' }}>
 					<div className="list-row header">
 						<div>トークンID</div>
 						<div>NFT画像</div>
@@ -196,16 +196,16 @@ const NFTList = () => {
 						{
 							status.nfts.map((nft, index) => (
 								<div className="list-row" key={index}>
-									<div className='cursor' onClick={() => {copyToClipboard(nft.tokenid)}}>{ellipsis(nft.tokenid)}</div>
+									<div className='cursor' onClick={() => { copyToClipboard(nft.tokenid) }}>{ellipsis(nft.tokenid)}</div>
 									<div>
 										<img src={nft.image || avatar} className='nft' />
 									</div>
-									<div onClick={() => {copyToClipboard(nft.name)}}>{ellipsis(nft.name)}</div>
+									<div onClick={() => { copyToClipboard(nft.name) }}>{ellipsis(nft.name)}</div>
 									<div>1</div>
 									<div>
 										<div className="flex middle">
 											<img src={status.collectionInfos.find((collection) => collection.address === nft.nftCollection)?.metadata?.image || banner} className='collection' />
-											<div onClick={() => {copyToClipboard(status.collectionInfos.find((collection) => collection.address === nft.nftCollection)?.address)}}>
+											<div onClick={() => { copyToClipboard(status.collectionInfos.find((collection) => collection.address === nft.nftCollection)?.address) }}>
 												{
 													status.collectionInfos.find((collection) => collection.address === nft.nftCollection)?.metadata?.name
 												}
@@ -214,15 +214,15 @@ const NFTList = () => {
 									</div>
 									<div>
 										<div className="flex">
-											<ButtonPrimary style={{width: '100px', padding: '4px 8px', margin: '4px',  backgroundColor: '#59d398'}} 
-											onClick={() => {
-												nft.hide ? updateStatus({showRestoreModal: true, selectedCollection: nft.nftCollection, selectedNft: nft.tokenid}) : updateStatus({showHideModal: true, selectedCollection: nft.nftCollection, selectedNft: nft.tokenid, selectedOwner: nft.owner})
-											}}>
+											<ButtonPrimary style={{ width: '100px', padding: '4px 8px', margin: '4px', backgroundColor: '#59d398' }}
+												onClick={() => {
+													nft.hide ? updateStatus({ showRestoreModal: true, selectedCollection: nft.nftCollection, selectedNft: nft.tokenid }) : updateStatus({ showHideModal: true, selectedCollection: nft.nftCollection, selectedNft: nft.tokenid, selectedOwner: nft.owner })
+												}}>
 												{
 													nft.hide ? "表示" : "非表示"
 												}
 											</ButtonPrimary>
-											<ButtonPrimary style={{width: '100px', padding: '4px 8px', margin: '4px', backgroundColor: nft.pick ? '#a5a5a5' : '#f56f63'}} onClick={() => {updateStatus({showPickModal: true, selectedCollection: nft.nftCollection, selectedNft: nft.tokenid})}}>Pick UP</ButtonPrimary>
+											<ButtonPrimary style={{ width: '100px', padding: '4px 8px', margin: '4px', backgroundColor: nft.pick ? '#a5a5a5' : '#f56f63' }} onClick={() => { updateStatus({ showPickModal: true, selectedCollection: nft.nftCollection, selectedNft: nft.tokenid }) }}>Pick UP</ButtonPrimary>
 										</div>
 									</div>
 								</div>
@@ -231,57 +231,57 @@ const NFTList = () => {
 					</div>
 				</StyledListPanel>
 			</StyledContainer>
-			<Modal onClose = {() => {updateStatus({showRestoreModal : false})}} show={status.showRestoreModal} >
+			<Modal onClose={() => { updateStatus({ showRestoreModal: false }) }} show={status.showRestoreModal} >
 				<div className='mt2 mb1'>
 					<h1 className='title m0 p0 text-center'>NFTを表示する</h1>
-					<p className='ml-auto mr-auto text-center' style={{maxWidth: '500px'}}>
-					NFT保有者とコレクションの管理者以外の ユーザーからも閲覧することができるようになります。
+					<p className='ml-auto mr-auto text-center' style={{ maxWidth: '500px' }}>
+						NFT保有者とコレクションの管理者以外の ユーザーからも閲覧することができるようになります。
 					</p>
-					
+
 					<div className="flex center">
-						<ButtonPrimary style={{width: '250px', marginTop: '2rem'}} onClick={restoreNFT}>
-						表示する
+						<ButtonPrimary style={{ width: '250px', marginTop: '2rem' }} onClick={restoreNFT}>
+							表示する
 						</ButtonPrimary>
 					</div>
 					<div className="flex center">
-						<ButtonPrimary style={{width: '250px', marginTop: '1rem', backgroundColor: "#24262f"}} onClick={() => {updateStatus({showRestoreModal : false})}}>キャンセル</ButtonPrimary>
+						<ButtonPrimary style={{ width: '250px', marginTop: '1rem', backgroundColor: "#24262f" }} onClick={() => { updateStatus({ showRestoreModal: false }) }}>キャンセル</ButtonPrimary>
 					</div>
 				</div>
 			</Modal>
-			<Modal onClose = {() => {updateStatus({showHideModal : false})}} show={status.showHideModal} >
+			<Modal onClose={() => { updateStatus({ showHideModal: false }) }} show={status.showHideModal} >
 				<div className='mt2 mb1'>
 					<h1 className='title m0 p0 text-center'>NFTを非表示にする</h1>
-					<p className='ml-auto mr-auto text-center' style={{maxWidth: '500px'}}>
-					NFT保有者とコレクションの管理者は閲覧することはできますが、 他のユーザーからは閲覧することができなくなります。
+					<p className='ml-auto mr-auto text-center' style={{ maxWidth: '500px' }}>
+						NFT保有者とコレクションの管理者は閲覧することはできますが、 他のユーザーからは閲覧することができなくなります。
 					</p>
-					
+
 					<div className="flex center">
-						<ButtonPrimary style={{width: '250px', marginTop: '2rem'}} onClick={hideNFT}>
-						非表示にする
+						<ButtonPrimary style={{ width: '250px', marginTop: '2rem' }} onClick={hideNFT}>
+							非表示にする
 						</ButtonPrimary>
 					</div>
 					<div className="flex center">
-						<ButtonPrimary style={{width: '250px', marginTop: '1rem', backgroundColor: "#24262f"}} onClick={() => {updateStatus({showHideModal : false})}}>キャンセル</ButtonPrimary>
+						<ButtonPrimary style={{ width: '250px', marginTop: '1rem', backgroundColor: "#24262f" }} onClick={() => { updateStatus({ showHideModal: false }) }}>キャンセル</ButtonPrimary>
 					</div>
 				</div>
 			</Modal>
-			<Modal onClose = {() => {updateStatus({showPickModal : false})}} show={status.showPickModal} >
+			<Modal onClose={() => { updateStatus({ showPickModal: false }) }} show={status.showPickModal} >
 				<div className='mt2 mb1'>
 					<h1 className='title m0 p0 text-center'>Pick UP設定</h1>
-					<p className='ml-auto mr-auto text-center' style={{maxWidth: '500px'}}>
-					Marketplace client webのホームページに 
-					<br>
-					</br>
-					表示するNFTを設定します
+					<p className='ml-auto mr-auto text-center' style={{ maxWidth: '500px' }}>
+						Marketplace client webのホームページに
+						<br>
+						</br>
+						表示するNFTを設定します
 					</p>
-					
+
 					<div className="flex center">
-						<ButtonPrimary style={{width: '250px', marginTop: '2rem'}} onClick={pickNFT}>
-						設定する
+						<ButtonPrimary style={{ width: '250px', marginTop: '2rem' }} onClick={pickNFT}>
+							設定する
 						</ButtonPrimary>
 					</div>
 					<div className="flex center">
-						<ButtonPrimary style={{width: '250px', marginTop: '1rem', backgroundColor: "#24262f"}} onClick={() => {updateStatus({showPickModal : false})}}>キャンセル</ButtonPrimary>
+						<ButtonPrimary style={{ width: '250px', marginTop: '1rem', backgroundColor: "#24262f" }} onClick={() => { updateStatus({ showPickModal: false }) }}>キャンセル</ButtonPrimary>
 					</div>
 				</div>
 			</Modal>
@@ -317,7 +317,7 @@ const StyledContainer = styled.div`
 		align-items: center;
 		align-content: center;
 		padding: 8px;
-		border-bottom: 1px solid ${({theme}) => theme.strokeColor};
+		border-bottom: 1px solid ${({ theme }) => theme.strokeColor};
 		@media (max-width: 768px) {
 			display: block;
 			text-align: center;
@@ -383,16 +383,16 @@ const StyledContainer = styled.div`
 	}
 `
 
-const StyledListPanel = styled.div<{darkMode: boolean}>`
+const StyledListPanel = styled.div<{ darkMode: boolean }>`
 	border-radius: 2rem;
-	background-color: ${({theme}) => theme.boxColor};
+	background-color: ${({ theme }) => theme.boxColor};
 	padding: 2rem 2rem;
 	width: 100%;
 	max-width: 960px;
-	color: ${({theme}) => theme.text};
+	color: ${({ theme }) => theme.text};
 	margin: 1rem auto;
 	.title{
-		color: ${({theme, darkMode}) => darkMode ? theme.white:theme.black};
+		color: ${({ theme, darkMode }) => darkMode ? theme.white : theme.black};
 		text-align: center;
 		font-size: 2rem;
 		margin: 0;
