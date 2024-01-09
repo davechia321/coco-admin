@@ -4,36 +4,36 @@ import LoadingBar from "react-top-loading-bar";
 import Header from './Header';
 
 
-const Layout = ({children }: any) => {
+const Layout = ({ children }: any) => {
 	// @ts-ignore
-	
+
 	const [progress, setProgress] = React.useState(0);
 
-	
-    React.useLayoutEffect(() => {
+
+	React.useLayoutEffect(() => {
 		setProgress(100);
-	  }, []);
+	}, []);
 
 	return (
 		<StyledMain>
-            <Header></Header>
-            <div className='body'>
+			<Header />
+			<div className='body'>
 				<LoadingBar
 					color="rgb(42 108 143)"
 					progress={progress}
 					height={3}
 					waitingTime={500}
 					loaderSpeed={500}
-					style={{userSelect: 'none'}}
+					style={{ userSelect: 'none' }}
 				/>
-            	<div className='ml-auto mr-auto w100'>
+				<div className='ml-auto mr-auto w100'>
 					{children}
 				</div>
 			</div>
-        </StyledMain>
-	) 
+		</StyledMain>
+	)
 };
- 
+
 export default Layout;
 
 
@@ -46,7 +46,7 @@ const StyledMain = styled.div`
 		display: block;
 	}
 	.body {
-		margin-left: 20%;
+		margin-left: 26%;
 		width: 100%;
 		@media (max-width: 1024px) {
 			margin-left: 0;
