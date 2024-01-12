@@ -146,7 +146,6 @@ const WalletDashboard = () => {
   }, [logined])
 
   React.useEffect(() => {
-    console.log(status.paylableTokens, status.nftWallet)
     if (status.paylableTokens && status.nftWallet) {
       checkBalance()
     }
@@ -161,6 +160,7 @@ const WalletDashboard = () => {
         const token = status.paylableTokens[i];
         const address = token.address;
         let nftBalance, exchangeBalance, treasuryBalance, marketplaceBalance;
+
         if (address === ZeroAddress) {
           let multiCalls = [];
           multiCalls.push(multicallProvider.getEthBalance(status.nftWallet));
@@ -169,6 +169,7 @@ const WalletDashboard = () => {
           multiCalls.push(multicallProvider.getEthBalance(status.marketplaceContract));
           const balances = await multicallHelper(multiCalls);
           console.log(balances)
+
           nftBalance = formatUnits(balances[0])
           exchangeBalance = formatUnits(balances[1])
           treasuryBalance = formatUnits(balances[2])
@@ -181,12 +182,14 @@ const WalletDashboard = () => {
           multiCalls.push(contract.balanceOf(status.treasuryWallet));
           multiCalls.push(contract.balanceOf(status.marketplaceContract));
           const balances = await multicallHelper(multiCalls);
+
           console.log(balances, token.decimals)
           nftBalance = formatUnits(balances[0], token.decimals)
           exchangeBalance = formatUnits(balances[1], token.decimals)
           treasuryBalance = formatUnits(balances[2], token.decimals)
           marketplaceBalance = formatUnits(balances[3], token.decimals)
         }
+
         nftBalances.push({ ...token, balance: Number(Number(nftBalance).toFixed(4)) })
         exchangeBalances.push({ ...token, balance: Number(Number(exchangeBalance).toFixed(4)) })
         treasuryBalances.push({ ...token, balance: Number(Number(treasuryBalance).toFixed(4)) })
