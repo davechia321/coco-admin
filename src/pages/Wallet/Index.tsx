@@ -14,7 +14,7 @@ import Dropdown from '../../components/Dropdown';
 import InputField from '../../components/InputField';
 import AdminLayout from '../../components/Layout/Layout'
 import { ButtonPrimary } from '../../components/components';
-import { ZeroAddress, fromBigNum } from '../../blockchain/utils';
+import { ZeroAddress } from '../../blockchain/utils';
 import { copyToClipboard, ellipsis, tips } from '../../util';
 import { GET_PAYLABLE_TOKEN, GET_ADMIN_WALLET } from '../../graphql/index';
 import { getTokenContract_m, multicallHelper, multicallProvider } from '../../blockchain/contract';
@@ -171,20 +171,22 @@ const WalletDashboard = () => {
           const balances = await multicallHelper(multiCalls);
           console.log(balances)
 
-          console.log(fromBigNum(balances[0]))
-
           nftBalance = formatUnits(balances[0])
           exchangeBalance = formatUnits(balances[1])
           treasuryBalance = formatUnits(balances[2])
           marketplaceBalance = formatUnits(balances[3])
-          console.log(nftBalance)
         } else {
           let multiCalls = [];
+          console.log("****************")
           const contract = getTokenContract_m(address)
+
+          console.log(contract)
           multiCalls.push(contract.balanceOf(status.nftWallet));
           multiCalls.push(contract.balanceOf(status.exchangeWallet));
           multiCalls.push(contract.balanceOf(status.treasuryWallet));
           multiCalls.push(contract.balanceOf(status.marketplaceContract));
+
+          console.log("****************")
           const balances = await multicallHelper(multiCalls);
 
           console.log(balances, token.decimals)

@@ -4,14 +4,6 @@ import { getERC20Token, getTokenContract } from "./contract";
 
 const ZeroAddress = "0x0000000000000000000000000000000000000000"
 
-const toBigNum = (value: string | number, d: number | undefined = 18) => {
-	return ethers.utils.parseUnits(Number(value).toFixed(d), d);
-}
-
-const fromBigNum = (value: any, d: number | undefined = 18) => {
-	return parseFloat(ethers.utils.formatUnits(value, d));
-}
-
 function stripHexPrefix(value: string) {
 	return value.slice(0, 2) === '0x' || value.slice(0, 2) === '0X' ? value.slice(2) : value
 }
@@ -61,9 +53,6 @@ const gasPrice = async (provider: any) => {
 
 export {
 	ZeroAddress,
-	toBigNum,
-	fromBigNum,
-
 	toChecksumAddress,
 	getEthBalance,
 	getTokenBalance,
