@@ -11,7 +11,7 @@ export const RPCS = {
     4002: "https://fantom-testnet.public.blastapi.io",
     421613: "https://goerli-rollup.arbitrum.io/rpc",
     11155111: "https://rpc.sepolia.org",
-    80001: "https://polygon-mumbai-pokt.nodies.app",
+    80001: "https://polygon-mumbai-bor.publicnode.com",
 };
 
 const providers: any = {

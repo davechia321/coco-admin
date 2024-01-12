@@ -1,22 +1,23 @@
 import React from 'react'
-import { useHistory } from 'react-router-dom'
 import styled from 'styled-components'
+import { Typography } from '@mui/material';
+import { useHistory } from 'react-router-dom'
 import { useQuery } from "@apollo/client";
 import { formatUnits } from 'ethers/lib/utils';
-import Skeleton, { SkeletonTheme } from 'react-loading-skeleton'
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
+
+import useStore from '../../useStore'
+import Config from '../../config.json'
 import Icon from '../../components/Icon';
 import Modal from '../../components/Modal';
 import Dropdown from '../../components/Dropdown';
 import InputField from '../../components/InputField';
 import AdminLayout from '../../components/Layout/Layout'
 import { ButtonPrimary } from '../../components/components';
-import useStore from '../../useStore'
-import Config from '../../config.json'
+import { ZeroAddress, fromBigNum } from '../../blockchain/utils';
 import { copyToClipboard, ellipsis, tips } from '../../util';
 import { GET_PAYLABLE_TOKEN, GET_ADMIN_WALLET } from '../../graphql/index';
-import { ZeroAddress } from '../../blockchain/utils';
 import { getTokenContract_m, multicallHelper, multicallProvider } from '../../blockchain/contract';
-import { Typography } from '@mui/material';
 
 interface tokenBalance extends PaylableTokens {
   balance: string
@@ -170,10 +171,13 @@ const WalletDashboard = () => {
           const balances = await multicallHelper(multiCalls);
           console.log(balances)
 
+          console.log(fromBigNum(balances[0]))
+
           nftBalance = formatUnits(balances[0])
           exchangeBalance = formatUnits(balances[1])
           treasuryBalance = formatUnits(balances[2])
           marketplaceBalance = formatUnits(balances[3])
+          console.log(nftBalance)
         } else {
           let multiCalls = [];
           const contract = getTokenContract_m(address)

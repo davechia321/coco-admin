@@ -2,12 +2,21 @@ import keccak from 'keccak'
 import { ethers } from "ethers";
 import { getERC20Token, getTokenContract } from "./contract";
 
+const ZeroAddress = "0x0000000000000000000000000000000000000000"
+
+const toBigNum = (value: string | number, d: number | undefined = 18) => {
+	return ethers.utils.parseUnits(Number(value).toFixed(d), d);
+}
+
+const fromBigNum = (value: any, d: number | undefined = 18) => {
+	return parseFloat(ethers.utils.formatUnits(value, d));
+}
 
 function stripHexPrefix(value: string) {
 	return value.slice(0, 2) === '0x' || value.slice(0, 2) === '0X' ? value.slice(2) : value
 }
 
-export const toChecksumAddress = (address: string) => {
+const toChecksumAddress = (address: string) => {
 	try {
 		if (typeof address !== 'string') return ''
 		if (!/^(0x)?[0-9a-f]{40}$/i.test(address)) throw new Error(`Given address "${address}" is not a valid Ethereum address.`)
@@ -29,13 +38,13 @@ export const toChecksumAddress = (address: string) => {
 	}
 }
 
-export const getEthBalance = async (provider: any, address: string) => {
+const getEthBalance = async (provider: any, address: string) => {
 	const balance = await provider.getBalance(toChecksumAddress(address));
 	return balance;
 }
 
-export const getTokenBalance = async (tokenAddress: string, address: any) => {
-	try{
+const getTokenBalance = async (tokenAddress: string, address: any) => {
+	try {
 		const contract = getERC20Token(tokenAddress)
 		const balance = await contract.balanceOf(address)
 		return balance;
@@ -44,10 +53,19 @@ export const getTokenBalance = async (tokenAddress: string, address: any) => {
 	}
 }
 
-export const gasPrice = async (provider: any) => {
+const gasPrice = async (provider: any) => {
 	const price_unit = "gwei";
 	const price = ethers.utils.formatUnits(await provider.getGasPrice(), price_unit);
 	return price;
 }
 
-export const ZeroAddress = "0x0000000000000000000000000000000000000000"
+export {
+	ZeroAddress,
+	toBigNum,
+	fromBigNum,
+
+	toChecksumAddress,
+	getEthBalance,
+	getTokenBalance,
+	gasPrice,
+}
