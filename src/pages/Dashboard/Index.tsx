@@ -359,7 +359,7 @@ const Dashboard = () => {
   return (
     <AdminLayout>
       <StyledContainer className="container" >
-        {/* <div className="row">
+        <div className="row">
           <div className="col-lg-7 col-md-8 col-sm-12">
             <h2>Base Information</h2>
 
@@ -474,7 +474,7 @@ const Dashboard = () => {
               </div>
             </div>
           </div>
-        </div> */}
+        </div>
 
         <h2 className='mt5'>Trade volume transition (NFT trade)</h2>
 

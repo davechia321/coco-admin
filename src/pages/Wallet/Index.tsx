@@ -120,26 +120,30 @@ const WalletDashboard = () => {
   React.useEffect(() => {
     if (marketAdminLoading || marketAdminError) return;
     const data = marketAdminInfo?.getAdminWallet as any;
-    if (!data) return;
     const usdtAddress = status.paylableTokens.find(token => token.symbol === "USDT")?.address
-    updateStatus({
-      nftWallet: data?.addresses['nft'],
-      exchangeWallet: data?.addresses['exchange'],
-      treasuryWallet: data?.addresses['treasury'],
-      marketplaceContract: data?.addresses['marketplace'],
-      nftWalletAlert: data?.alerts['nft'],
-      exchangeWalletAlert: data?.alerts['exchange'],
-      treasuryWalletAlert: data?.alerts['treasury'],
-      marketplaceContractAlert: data?.alerts['marketplace'],
-      amountETHNFT: data?.alerts['nft']?.find(t => t.address === ZeroAddress)?.balance,
-      amountETHTreasury: data?.alerts['treasury']?.find(t => t.address === ZeroAddress)?.balance,
-      amountUSDTTreasury: data?.alerts['treasury']?.find(t => t.address === usdtAddress)?.balance,
-      amountETHExchange: data?.alerts['exchange']?.find(t => t.address === ZeroAddress)?.balance,
-      amountUSDTExchange: data?.alerts['exchange']?.find(t => t.address === usdtAddress)?.balance,
-      amountETHMarketplace: data?.alerts['marketplace']?.find(t => t.address === ZeroAddress)?.balance,
-      amountUSDTMarketplace: data?.alerts['marketplace']?.find(t => t.address === usdtAddress)?.balance,
-    })
-  }, [marketAdminInfo, marketAdminLoading, marketAdminError])
+
+    if (!!data && usdtAddress) {
+      console.log(data?.alerts['nft'])
+
+      updateStatus({
+        nftWallet: data?.addresses['nft'],
+        exchangeWallet: data?.addresses['exchange'],
+        treasuryWallet: data?.addresses['treasury'],
+        marketplaceContract: data?.addresses['marketplace'],
+        nftWalletAlert: data?.alerts['nft'],
+        exchangeWalletAlert: data?.alerts['exchange'],
+        treasuryWalletAlert: data?.alerts['treasury'],
+        marketplaceContractAlert: data?.alerts['marketplace'],
+        amountETHNFT: data?.alerts['nft']?.find(t => t.address === ZeroAddress)?.balance,
+        amountETHTreasury: data?.alerts['treasury']?.find(t => t.address === ZeroAddress)?.balance,
+        amountUSDTTreasury: data?.alerts['treasury']?.find(t => t.address === usdtAddress)?.balance,
+        amountETHExchange: data?.alerts['exchange']?.find(t => t.address === ZeroAddress)?.balance,
+        amountUSDTExchange: data?.alerts['exchange']?.find(t => t.address === usdtAddress)?.balance,
+        amountETHMarketplace: data?.alerts['marketplace']?.find(t => t.address === ZeroAddress)?.balance,
+        amountUSDTMarketplace: data?.alerts['marketplace']?.find(t => t.address === usdtAddress)?.balance,
+      })
+    }
+  }, [marketAdminInfo, marketAdminLoading, marketAdminError, status.paylableTokens])
 
 
   React.useEffect(() => {
@@ -169,7 +173,7 @@ const WalletDashboard = () => {
           multiCalls.push(multicallProvider.getEthBalance(status.treasuryWallet));
           multiCalls.push(multicallProvider.getEthBalance(status.marketplaceContract));
           const balances = await multicallHelper(multiCalls);
-          console.log(balances)
+          // console.log(balances)
 
           nftBalance = formatUnits(balances[0])
           exchangeBalance = formatUnits(balances[1])
@@ -184,7 +188,7 @@ const WalletDashboard = () => {
           multiCalls.push(contract.balanceOf(status.marketplaceContract));
           const balances = await multicallHelper(multiCalls);
 
-          console.log(balances, token.decimals)
+          // console.log(balances, token.decimals)
           nftBalance = formatUnits(balances[0], token.decimals)
           exchangeBalance = formatUnits(balances[1], token.decimals)
           treasuryBalance = formatUnits(balances[2], token.decimals)
@@ -197,7 +201,7 @@ const WalletDashboard = () => {
         marketplaceBalances.push({ ...token, balance: Number(Number(marketplaceBalance).toFixed(4)) })
       };
 
-      console.log(nftBalances, exchangeBalances, treasuryBalances, marketplaceBalances)
+      // console.log(nftBalances, exchangeBalances, treasuryBalances, marketplaceBalances)
       updateStatus({
         nftBalance: nftBalances,
         exchangeBalance: exchangeBalances,
@@ -256,8 +260,7 @@ const WalletDashboard = () => {
             balance: status.amountETHNFT
           }
         ]
-      },
-      {
+      }, {
         type: "treasury",
         alert: [
           {
@@ -269,8 +272,7 @@ const WalletDashboard = () => {
             balance: status.amountUSDTTreasury
           }
         ]
-      },
-      {
+      }, {
         type: "exchange",
         alert: [
           {
@@ -282,8 +284,7 @@ const WalletDashboard = () => {
             balance: status.amountUSDTExchange
           }
         ]
-      },
-      {
+      }, {
         type: "marketplace",
         alert: [
           {
@@ -301,6 +302,7 @@ const WalletDashboard = () => {
     const result = await call("/api/admin/set-adminwallet-alert", {
       alerts: setting
     }, { authorization: token })
+
     if (result) {
       switch (result['message']) {
         case "success": {
@@ -630,7 +632,14 @@ const WalletDashboard = () => {
           アドミンに通知を送信します
         </p>
 
-        <div style={{ maxWidth: '500px', margin: ' 1rem auto', padding: '1rem', maxHeight: '60vh', overflow: 'auto' }}>
+        <div style={{
+          maxWidth: '500px',
+          margin: ' 1rem auto',
+          padding: '1rem',
+          maxHeight: '60vh',
+          overflowY: 'auto',
+          overflowX: "hidden",
+        }}>
           <div className="justify">
             <h3 className='m0'>NFT manage wallet</h3>
             <div className="flex middle">
@@ -642,9 +651,9 @@ const WalletDashboard = () => {
               </div>
             </div>
           </div>
-          <InputField
-            type="number"
-            label={"しきい値(MATIC) "}
+
+          <InputField type="number"
+            label="しきい値(MATIC) "
             errorLabel={status.errorAmountETHNFT}
             value={status.amountETHNFT}
             onChange={(e) => { updateStatus({ amountETHNFT: e.target.value }) }}
@@ -655,6 +664,7 @@ const WalletDashboard = () => {
               </div>
             }
           />
+
           <div className="justify mt3">
             <h3 className='m0'>Treasury wallet</h3>
             <div className="flex middle">
@@ -666,9 +676,9 @@ const WalletDashboard = () => {
               </div>
             </div>
           </div>
-          <InputField
-            type="number"
-            label={"しきい値(USDT) "}
+
+          <InputField type="number"
+            label="しきい値(USDT)"
             errorLabel={status.errorAmountUSDTTreasury}
             value={status.amountUSDTTreasury}
             onChange={(e) => { updateStatus({ amountUSDTTreasury: e.target.value }) }}
@@ -679,9 +689,10 @@ const WalletDashboard = () => {
               </div>
             }
           />
+
           <InputField
             type="number"
-            label={"しきい値(MATIC)  "}
+            label="しきい値(MATIC)"
             errorLabel={status.errorAmountETHTreasury}
             value={status.amountETHTreasury}
             onChange={(e) => { updateStatus({ amountETHTreasury: e.target.value }) }}
@@ -692,6 +703,7 @@ const WalletDashboard = () => {
               </div>
             }
           />
+
           <div className="justify mt3">
             <h3 className='m0'>Exchange wallet</h3>
             <div className="flex middle">
@@ -703,9 +715,9 @@ const WalletDashboard = () => {
               </div>
             </div>
           </div>
-          <InputField
-            type="number"
-            label={"しきい値(USDT) "}
+
+          <InputField type="number"
+            label="しきい値(USDT)"
             errorLabel={status.errorAmountUSDTExchange}
             value={status.amountUSDTExchange}
             onChange={(e) => { updateStatus({ amountUSDTExchange: e.target.value }) }}
@@ -716,9 +728,8 @@ const WalletDashboard = () => {
               </div>
             }
           />
-          <InputField
-            type="number"
-            label={"しきい値(MATIC)  "}
+          <InputField type="number"
+            label="しきい値(MATIC)"
             errorLabel={status.errorAmountETHExchange}
             value={status.amountETHExchange}
             onChange={(e) => { updateStatus({ amountETHExchange: e.target.value }) }}
@@ -729,6 +740,7 @@ const WalletDashboard = () => {
               </div>
             }
           />
+
           <div className="justify mt3">
             <h3 className='m0'>Marketplace contract</h3>
             <div className="flex middle">
@@ -740,9 +752,9 @@ const WalletDashboard = () => {
               </div>
             </div>
           </div>
-          <InputField
-            type="number"
-            label={"しきい値(USDT) "}
+
+          <InputField type="number"
+            label="しきい値(USDT)"
             errorLabel={status.errorAmountUSDTMarketplace}
             value={status.amountUSDTMarketplace}
             onChange={(e) => { updateStatus({ amountUSDTMarketplace: e.target.value }) }}
@@ -753,9 +765,9 @@ const WalletDashboard = () => {
               </div>
             }
           />
-          <InputField
-            type="number"
-            label={"しきい値(MATIC)  "}
+
+          <InputField type="number"
+            label="しきい値(MATIC)"
             errorLabel={status.errorAmountETHMarketplace}
             value={status.amountETHMarketplace}
             onChange={(e) => { updateStatus({ amountETHMarketplace: e.target.value }) }}
@@ -767,6 +779,7 @@ const WalletDashboard = () => {
             }
           />
         </div>
+
         <div className="flex center">
           <ButtonPrimary style={{ minWidth: '250px' }} onClick={setAdminWalletAlert}>設定</ButtonPrimary>
         </div>
