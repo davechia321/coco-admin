@@ -177,11 +177,9 @@ const WalletDashboard = () => {
           marketplaceBalance = formatUnits(balances[3])
         } else {
           let multiCalls = [];
-          console.log("****************")
-          console.log(await getTokenBalance(address, status.nftWallet));
+          console.log(await getTokenBalance(address, status.exchangeWallet));
 
           const contract = getTokenContract_m(address)
-
           multiCalls.push(contract.balanceOf(status.nftWallet));
           multiCalls.push(contract.balanceOf(status.exchangeWallet));
           multiCalls.push(contract.balanceOf(status.treasuryWallet));
