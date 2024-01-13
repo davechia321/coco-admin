@@ -177,22 +177,18 @@ const WalletDashboard = () => {
           marketplaceBalance = formatUnits(balances[3])
         } else {
           let multiCalls = [];
-          console.log(await getTokenBalance(address, status.exchangeWallet));
-
           const contract = getTokenContract_m(address)
-          multiCalls.push(contract.balanceOf(status.nftWallet));
-          multiCalls.push(contract.balanceOf(status.exchangeWallet));
-          multiCalls.push(contract.balanceOf(status.treasuryWallet));
+          // multiCalls.push(contract.balanceOf(status.nftWallet));
+          // multiCalls.push(contract.balanceOf(status.exchangeWallet));
+          // multiCalls.push(contract.balanceOf(status.treasuryWallet));
           multiCalls.push(contract.balanceOf(status.marketplaceContract));
-
           const balances = await multicallHelper(multiCalls);
-          console.log("*****************")
 
           console.log(balances, token.decimals)
-          nftBalance = formatUnits(balances[0], token.decimals)
-          exchangeBalance = formatUnits(balances[1], token.decimals)
-          treasuryBalance = formatUnits(balances[2], token.decimals)
-          marketplaceBalance = formatUnits(balances[3], token.decimals)
+          // nftBalance = formatUnits(balances[0], token.decimals)
+          // exchangeBalance = formatUnits(balances[1], token.decimals)
+          // treasuryBalance = formatUnits(balances[2], token.decimals)
+          // marketplaceBalance = formatUnits(balances[3], token.decimals)
         }
 
         nftBalances.push({ ...token, balance: Number(Number(nftBalance).toFixed(4)) })
@@ -210,7 +206,7 @@ const WalletDashboard = () => {
         checking: false
       })
     } catch (err) {
-      console.log(err.message)
+      console.log(err)
       updateStatus({ checking: false })
     }
   }
