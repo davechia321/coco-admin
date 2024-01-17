@@ -59,7 +59,6 @@ interface WalletDashboard {
   errorAmountUSDTMarketplace: string
 }
 
-
 const WalletDashboard = () => {
   // @ts-ignore
   const history = useHistory();
@@ -319,7 +318,7 @@ const WalletDashboard = () => {
         <h2>Wallets dashboard</h2>
 
         <div className="row">
-          <div className="col-lg-4 col-md-6 col-sm-12">
+          <div className="col-xl-4 col-lg-6 col-sm-12">
             <StyledPanel>
               <div className="flex justify middle">
                 <h3 className='m1'>NFT manage wallet</h3>
@@ -358,7 +357,7 @@ const WalletDashboard = () => {
                   </div>
 
                   <div className="balance">
-                    {token.balance} {token.symbol}
+                    {Number(token.balance).toFixed(3)}
                   </div>
 
                   {token.symbol === 'MATIC' ? (
@@ -379,7 +378,7 @@ const WalletDashboard = () => {
             </StyledPanel>
           </div>
 
-          <div className="col-lg-4 col-md-6 col-sm-12">
+          <div className="col-xl-4 col-lg-6 col-sm-12">
             <StyledPanel>
               <div className="flex justify middle">
                 <h3 className='m1'>Exchange wallet</h3>
@@ -418,7 +417,7 @@ const WalletDashboard = () => {
                   </div>
 
                   <div className="balance">
-                    {token.balance} {token.symbol}
+                    {Number(token.balance).toFixed(3)}
                   </div>
 
                   {token.symbol === 'MATIC' ? (
@@ -445,7 +444,7 @@ const WalletDashboard = () => {
             </StyledPanel>
           </div>
 
-          <div className="col-lg-4 col-md-6 col-sm-12">
+          <div className="col-xl-4 col-lg-6 col-sm-12">
             <StyledPanel>
               <div className="flex justify middle">
                 <h3 className='m1'>Treasury wallet</h3>
@@ -482,35 +481,34 @@ const WalletDashboard = () => {
                     {token.symbol}
                   </div>
                   <div className="balance">
-                    {token.balance} {token.symbol}
+                    {Number(token.balance).toFixed(3)}
                   </div>
 
-                  {
-                    token.symbol === 'MATIC' ?
-                      Number(token.balance) < status.amountETHTreasury ?
-                        <div className='error'></div> :
-                        Number(token.balance) < Number(status.amountETHTreasury) * 1.5 ? <div className='warning'></div>
-                          :
-                          <div></div>
-                      :
-                      <div></div>
-                  }
-                  {
-                    token.symbol === 'USDT' ?
-                      Number(token.balance) < status.amountUSDTTreasury ?
-                        <div className='error'></div> :
-                        Number(token.balance) < Number(status.amountUSDTTreasury) * 1.5 ? <div className='warning'></div>
-                          :
-                          <div></div>
-                      :
-                      <div></div>
-                  }
+                  {token.symbol === 'MATIC' ? (
+                    Number(token.balance) < status.amountETHTreasury ?
+                      <div className='error'></div> :
+                      Number(token.balance) < Number(status.amountETHTreasury) * 1.5 ? <div className='warning'></div>
+                        :
+                        <div></div>
+                  ) : (
+                    <div></div>
+                  )}
+
+                  {token.symbol === 'USDT' ? (
+                    Number(token.balance) < status.amountUSDTTreasury ?
+                      <div className='error'></div> :
+                      Number(token.balance) < Number(status.amountUSDTTreasury) * 1.5 ? <div className='warning'></div>
+                        :
+                        <div></div>
+                  ) : (
+                    <div></div>
+                  )}
                 </div>
               ))}
             </StyledPanel>
           </div>
 
-          <div className="col-lg-4 col-md-6 col-sm-12">
+          <div className="col-xl-4 col-lg-6 col-sm-12">
             <StyledPanel>
               <div className="flex justify middle">
                 <h3 className='m1'>Marketplace contract</h3>
@@ -549,7 +547,7 @@ const WalletDashboard = () => {
                   </div>
 
                   <div className="balance">
-                    {token.balance} {token.symbol}
+                    {Number(token.balance).toFixed(3)}
                   </div>
 
                   {token.symbol === 'MATIC' ? (
@@ -792,32 +790,47 @@ const StyledContainer = styled.div`
 	padding: 3rem;
 	display: flex;
 	flex-direction: column;
+
 	@media (max-width: 1024px) {
 		padding: 1rem 0;
 	}
+
 	min-height: 100vh;
+
+  .row {
+    .col-xl-4, .col-lg-6, .col-sm-12 {
+      padding: 10px;
+    }
+  }
 `
 
 const StyledPanel = styled.div`
+  height: 100%;
 	border-radius: 1rem;
 	background-color:  ${({ theme }) => theme.boxColor};
-	padding: 1rem 2rem;
-	margin: 1rem auto;
+	padding: 1rem 1.5rem;
+	margin: 0px auto;
+
 	.green{
 		color: #34c38f;
 	}
+
 	.red {
 		color: #f46a6a;
 	}
+
 	.small{
 		font-size: 0.9rem;
 	}
+
 	.grey {
 		color: #74788d;
 	}
+
 	@media (max-width: 768px) {
 		padding: 1rem;
 	}
+
 	.token{
 		display: flex;
 		align-items: center;
@@ -844,6 +857,7 @@ const StyledPanel = styled.div`
 			-o-animation: error-animation 1s infinite alternate; /* Opera < 12.1 */
 				animation: error-animation 1s infinite alternate;
 		}
+
 		@keyframes error-animation {
 			from { 
 				outline: 1px solid transparent;
@@ -852,6 +866,7 @@ const StyledPanel = styled.div`
 				outline: 6px solid rgb(255 122 122 / 20%)
 			}
 		}
+
 		.warning{
 			width: 10px;
 			height: 10px;
@@ -864,6 +879,7 @@ const StyledPanel = styled.div`
 			-o-animation: warning-animation 1s infinite alternate; /* Opera < 12.1 */
 				animation: warning-animation 1s infinite alternate;
 		}
+
 		@keyframes warning-animation {
 			from { 
 				outline: 1px solid transparent;
