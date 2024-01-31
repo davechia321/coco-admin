@@ -163,15 +163,12 @@ export default CollectionList;
 
 
 const StyledContainer = styled.div`
-	padding: 1rem 0 4rem;
+	padding: 2rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	@media (max-width: 1024px) {
-		padding: 1rem 0;
-	}
-	@media (max-width: 768px) {
-		padding: 0;
+		padding: 1rem;
 	}
 	min-height: 100vh;
 	

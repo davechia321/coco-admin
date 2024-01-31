@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import {ThemeProvider as StyledComponentsThemeProvider,	css, DefaultTheme } from 'styled-components'
+import { ThemeProvider as StyledComponentsThemeProvider, css, DefaultTheme } from 'styled-components'
 import { Colors } from './styled'
 import useStore from '../useStore'
 
@@ -13,7 +13,7 @@ const MEDIA_WIDTHS = {
 const mediaWidthTemplates: {
 	[width in keyof typeof MEDIA_WIDTHS]: typeof css
 } = Object.keys(MEDIA_WIDTHS).reduce((accumulator, size) => {
-	;(accumulator as any)[size] = (a: any, b: any, c: any) => css`
+	; (accumulator as any)[size] = (a: any, b: any, c: any) => css`
 		@media (max-width: ${(MEDIA_WIDTHS as any)[size]}px) {
 			${css(a, b, c)}
 		}

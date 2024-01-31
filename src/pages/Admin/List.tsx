@@ -5,7 +5,7 @@ import { useQuery } from "@apollo/client";
 import Modal from '../../components/Modal'
 import AdminLayout from '../../components/Layout/Layout'
 import { ButtonPrimary } from '../../components/components'
-import {GET_ADMINS } from '../../graphql/index';
+import { GET_ADMINS } from '../../graphql/index';
 import useStore from '../../useStore'
 import { tips } from '../../util';
 
@@ -21,82 +21,82 @@ interface AdminListInterface {
 	showDeleteModal: boolean
 	selectedAdmin: string
 }
-  
+
 
 const AdminList = () => {
 	// @ts-ignore
-	
-	const {darkMode, token, logined, call, update} = useStore()
+
+	const { darkMode, token, logined, call, update } = useStore()
 	const history = useHistory();
-		
+
 	const [status, setStatus] = React.useState<AdminListInterface>({
 		admins: [],
 		showDeleteModal: false,
 		selectedAdmin: ''
 	})
 	const updateStatus = (params: Partial<AdminListInterface>) => setStatus({ ...status, ...params })
-	
-    const {data: userInfo, loading: infoLoading, error: infoError } = useQuery(GET_ADMINS, {
+
+	const { data: userInfo, loading: infoLoading, error: infoError } = useQuery(GET_ADMINS, {
 		variables: {
 			token: token
 		},
 		fetchPolicy: 'network-only'
 	});
-    React.useEffect(() => {
-        if (infoLoading || infoError) {
-            return;
-        }
+	React.useEffect(() => {
+		if (infoLoading || infoError) {
+			return;
+		}
 		const data = userInfo.getAdmins;
-		updateStatus({admins: data})
-    }, [userInfo, infoLoading, infoError]);
+		updateStatus({ admins: data })
+	}, [userInfo, infoLoading, infoError]);
 
-	
+
 	const deleteAdmin = async (id: string) => {
-		updateStatus({showDeleteModal: true, selectedAdmin: id})
+		updateStatus({ showDeleteModal: true, selectedAdmin: id })
 	}
 
 	const handleDeleteAdmin = async () => {
 		try {
-			update({loading: true})
+			update({ loading: true })
 			const result = await call(
-				"/api/admin/delete-admin", 
+				"/api/admin/delete-admin",
 				{
 					email: status.selectedAdmin
-				}, 
-				{authorization: token}
+				},
+				{ authorization: token }
 			);
-			if(result){
-				switch(result['message']) {
+			if (result) {
+				switch (result['message']) {
 					case "success": {
-						tips("success", "管理者を削除しました"); 
+						tips("success", "管理者を削除しました");
 						const updatedList = [];
 						status.admins.forEach(element => {
-							if(element.email !== status.selectedAdmin) {
+							if (element.email !== status.selectedAdmin) {
 								updatedList.push(element)
 							}
 						});
-						updateStatus({showDeleteModal: false, admins: updatedList})
+						updateStatus({ showDeleteModal: false, admins: updatedList })
 						break;
 					};
 					case "Not root admin": tips("warning", "このアクションにはルート権限が必要です"); break;
-					case "internal error": tips("error",  "サーバーエラー"); break;
+					case "internal error": tips("error", "サーバーエラー"); break;
 				}
 			}
-			update({loading: false})
-		} catch(ex) {
-			update({loading: false})
+			update({ loading: false })
+		} catch (ex) {
+			update({ loading: false })
 			tips("error", "不明なエラー")
 		}
 	}
-	
+
 	React.useEffect(() => {
-		if(!logined) history.push("/login")
+		if (!logined) history.push("/login")
 	}, [logined])
-	
+
 	return (
 		<AdminLayout>
 			<StyledContainer className="container" >
-				<h1 className='text-center' style={{fontWeight: 'bolder'}}>Admin list</h1>
+				<h1 className='text-center' style={{ fontWeight: 'bolder' }}>Admin list</h1>
 				<StyledListPanel darkMode={darkMode}>
 					<div className="list-row header">
 						<div>メールアドレス</div>
@@ -112,10 +112,10 @@ const AdminList = () => {
 									<div>{admin?.root ? "Root" : "Member"}</div>
 									<div>{new Date(admin?.created * 1000).toLocaleDateString()}</div>
 									<div>
-										<ButtonPrimary style={{width: '70px', padding: '4px 8px', margin: '4px', backgroundColor: '#59d398'}} onClick={() => {history.push("/admin/edit/" + admin?.email)}}>
+										<ButtonPrimary style={{ width: '70px', padding: '4px 8px', margin: '4px', backgroundColor: '#59d398' }} onClick={() => { history.push("/admin/edit/" + admin?.email) }}>
 											編集
 										</ButtonPrimary>
-										<ButtonPrimary style={{width: '70px', padding: '4px 8px', margin: '4px'}} onClick={() => {deleteAdmin(admin.email)}}>
+										<ButtonPrimary style={{ width: '70px', padding: '4px 8px', margin: '4px' }} onClick={() => { deleteAdmin(admin.email) }}>
 											削除
 										</ButtonPrimary>
 									</div>
@@ -125,9 +125,9 @@ const AdminList = () => {
 					</div>
 				</StyledListPanel>
 				<div className="flex center">
-					<ButtonPrimary style={{width: '200px'}}  onClick={() => {history.push("/admin/add")}}>追加</ButtonPrimary>
+					<ButtonPrimary style={{ width: '200px' }} onClick={() => { history.push("/admin/add") }}>追加</ButtonPrimary>
 				</div>
-				<Modal onClose = {() => {updateStatus({showDeleteModal : false})}} show={status.showDeleteModal} >
+				<Modal onClose={() => { updateStatus({ showDeleteModal: false }) }} show={status.showDeleteModal} >
 					<div className='mt2 mb1 p2'>
 						<h1 className='title m0 p0 text-center'>Delete admin</h1>
 						<div className="list-row header mt3">
@@ -141,12 +141,12 @@ const AdminList = () => {
 							<div>{new Date(status.admins.find((admin) => admin.email === status.selectedAdmin)?.created * 1000).toLocaleDateString()}</div>
 						</div>
 						<div className="flex center">
-							<ButtonPrimary style={{width: '250px', marginTop: '2rem'}} onClick={() => {handleDeleteAdmin()}}>
+							<ButtonPrimary style={{ width: '250px', marginTop: '2rem' }} onClick={() => { handleDeleteAdmin() }}>
 								削除する
 							</ButtonPrimary>
 						</div>
 						<div className="flex center">
-							<ButtonPrimary style={{width: '250px', marginTop: '1rem', backgroundColor: "#24262f"}} onClick={() => {updateStatus({showDeleteModal : false})}}>
+							<ButtonPrimary style={{ width: '250px', marginTop: '1rem', backgroundColor: "#24262f" }} onClick={() => { updateStatus({ showDeleteModal: false }) }}>
 								キャンセル
 							</ButtonPrimary>
 						</div>
@@ -159,19 +159,13 @@ const AdminList = () => {
 
 export default AdminList;
 
-
-
 const StyledContainer = styled.div`
-	padding: 1rem 0;
+	padding: 3rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	@media (max-width: 1024px) {
-		padding: 1rem 0;
-	}
-	@media (max-width: 768px) {
-		padding: 0;
-		padding-top: 0px;
+		padding: 1rem;
 	}
 	min-height: 100vh;
 	
@@ -186,7 +180,7 @@ const StyledContainer = styled.div`
 		align-items: center;
 		align-content: center;
 		padding: 8px;
-		border-bottom: 1px solid ${({theme}) => theme.strokeColor};
+		border-bottom: 1px solid ${({ theme }) => theme.strokeColor};
 		@media (max-width: 768px) {
 			display: block;
 			text-align: center;
@@ -213,21 +207,21 @@ const StyledContainer = styled.div`
 		&.header {
 			font-size: 1.1rem;
 			font-weight: bold;
-			border-bottom: 1px solid ${({theme}) => theme.strokeColor};
+			border-bottom: 1px solid ${({ theme }) => theme.strokeColor};
 		}
 	}
 `
 
-const StyledListPanel = styled.div<{darkMode: boolean}>`
+const StyledListPanel = styled.div<{ darkMode: boolean }>`
 	border-radius: 2rem;
-	background-color: ${({theme}) => theme.boxColor};
+	background-color: ${({ theme }) => theme.boxColor};
 	padding: 2rem 2rem;
 	width: 100%;
 	max-width: 960px;
-	color: ${({theme}) => theme.text};
+	color: ${({ theme }) => theme.text};
 	margin: 1rem auto;
 	.title{
-		color: ${({theme, darkMode}) => darkMode ? theme.white:theme.black};
+		color: ${({ theme, darkMode }) => darkMode ? theme.white : theme.black};
 		text-align: center;
 		font-size: 2rem;
 		margin: 0;

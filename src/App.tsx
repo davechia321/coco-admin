@@ -2,13 +2,13 @@
 import React from 'react';
 import { BrowserRouter, Switch, Route } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { ApolloProvider, ApolloClient, InMemoryCache, createHttpLink} from "@apollo/client";
+import { ApolloProvider, ApolloClient, InMemoryCache, createHttpLink } from "@apollo/client";
 import 'react-toastify/dist/ReactToastify.css';
 import 'react-loading-skeleton/dist/skeleton.css';
 import './assets/style/index.scss';
-import Loading	from './components/Loading';
+import Loading from './components/Loading';
 import useStore from './useStore';
-import config	from 	'./config.json';
+import config from './config.json';
 
 import Login from './pages/Auth/Login';
 import AdminList from './pages/Admin/List';
@@ -26,24 +26,24 @@ import WalletDashboard from './pages/Wallet/Index';
 import { Now } from './util';
 
 const httpLink = createHttpLink({
-    uri: config.REACT_APP_GRAPQLENDPOINT,
+	uri: config.REACT_APP_GRAPQLENDPOINT,
 });
 
 const client = new ApolloClient({
-    link: httpLink,
-    cache: new InMemoryCache(),
+	link: httpLink,
+	cache: new InMemoryCache(),
 });
 
 function App() {
 	// @ts-ignore
-	const {loading, logined, lasttime, update} = useStore()
+	const { loading, logined, lasttime, update } = useStore()
 	React.useEffect(() => {
-		update({loading: false})
-		if(logined)  {
-			if(lasttime + 43200 < Now()) { //session expiration 12 hours, logout
-				update({currentAccountMail: "", currentAccountName: "", currentAccountAvatar: "", currentAccountAddress: "", token: "",  logined: false, isMetamask: false, lasttime: 0});
+		update({ loading: false })
+		if (logined) {
+			if (lasttime + 43200 < Now()) { //session expiration 12 hours, logout
+				update({ currentAccountMail: "", currentAccountName: "", currentAccountAvatar: "", currentAccountAddress: "", token: "", logined: false, isMetamask: false, lasttime: 0 });
 			}
-			update({lasttime: Now()})
+			update({ lasttime: Now() })
 		}
 	}, [])
 
@@ -67,8 +67,8 @@ function App() {
 					<Route exact path="/wallet" component={WalletDashboard}></Route>
 					<Route exact path="*" component={Dashboard}></Route>
 				</Switch>
-        		<ToastContainer autoClose={10000}  />
-				<Loading width={150} height={150} color={"white"} opacity={0.5} show={!!loading}/>
+				<ToastContainer autoClose={10000} />
+				<Loading width={150} height={150} color={"white"} opacity={0.5} show={!!loading} />
 			</BrowserRouter>
 		</ApolloProvider>
 	)
