@@ -6,7 +6,7 @@ import { useQuery } from "@apollo/client";
 import { useHistory } from 'react-router-dom';
 
 import useStore from '../../useStore';
-import Config from '../../config.json';
+import Config from '../../config/config.json';
 import Icon from '../../components/Icon';
 import { NF, copyToClipboard } from '../../util';
 import HighchartsReact from 'highcharts-react-official';

@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux';
 import Slice from './reducer'
 import {tips } from './util'
-import config from './config.json'
+import config from './config/config.json'
 
 export const proxy = config.REACT_APP_PROXY || 'http://127.0.0.1:5000'
 const useStore = (): useStoreTypes => {
