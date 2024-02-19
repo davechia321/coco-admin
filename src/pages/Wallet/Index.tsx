@@ -7,7 +7,7 @@ import { formatUnits } from 'ethers/lib/utils';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 
 import useStore from '../../useStore'
-import Config from '../../config.json'
+import Config from '../../config/config.json'
 import Icon from '../../components/Icon';
 import Modal from '../../components/Modal';
 import Dropdown from '../../components/Dropdown';

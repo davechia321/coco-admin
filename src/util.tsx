@@ -2,7 +2,7 @@ import { ethers } from "ethers"
 import { toast }  from 'react-toastify';
 import keccak from 'keccak'
 import Icon from '../src/components/Icon'
-import config from './config.json'
+import config from './config/config.json'
 
 
 export const tips = (type="success", html: string, lang = "en") => {

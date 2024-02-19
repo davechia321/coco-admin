@@ -8,7 +8,7 @@ import 'react-loading-skeleton/dist/skeleton.css';
 import './assets/style/index.scss';
 import Loading from './components/Loading';
 import useStore from './useStore';
-import config from './config.json';
+import config from './config/config.json';
 
 import Login from './pages/Auth/Login';
 import AdminList from './pages/Admin/List';

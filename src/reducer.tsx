@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import config from './config.json';
+import config from './config/config.json';
 
 const appKey = config.REACT_APP_GTAG + '-config'
 
